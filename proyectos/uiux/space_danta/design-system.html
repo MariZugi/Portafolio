@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sistema visual preliminar de Space Danta.">
+    <title>Space Danta — Design System</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@700&display=swap">
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #000000;
+        --void: #1a1a1a;
+        --haze: #999999;
+        --bone: #f5f5f5;
+        --line: #767676;
+        --cta-dark: #8a4dff;
+        --accent-dark: #c9b0ff;
+        --cta-light: #7037e0;
+        --accent-light: #f0ebff;
+        --display-tracking: -0.04em;
+        --display: "Panchang", "Arial Black", Impact, sans-serif;
+        --sans: "General Sans", Inter, Arial, sans-serif;
+        --mono: "Fira Mono", "SFMono-Regular", Consolas, monospace;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { background: var(--paper); }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background: var(--paper);
+        font-family: var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .sheet {
+        width: min(100%, 1515px);
+        margin: 0 auto;
+        padding: clamp(28px, 5vw, 76px) clamp(22px, 3vw, 44px) 56px;
+      }
+
+      .masthead {
+        min-height: min(60vw, 760px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        border-bottom: 1px solid var(--line);
+        position: relative;
+      }
+
+      .wordmark {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(5.4rem, 15.9vw, 15rem);
+        letter-spacing: var(--display-tracking);
+        line-height: .72;
+        text-transform: uppercase;
+        margin: clamp(40px, 7vw, 110px) 0 0;
+        max-width: 10ch;
+      }
+
+      .wordmark span { display: block; }
+
+      .ghost-word {
+        position: absolute;
+        top: 23%;
+        left: 7%;
+        z-index: 0;
+        color: #f1f1f1;
+        font-family: var(--display);
+        font-size: clamp(5.4rem, 15.9vw, 15rem);
+        font-weight: 700;
+        letter-spacing: var(--display-tracking);
+        line-height: .72;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .masthead > :not(.ghost-word) { position: relative; z-index: 1; }
+
+      .edition {
+        writing-mode: vertical-rl;
+        color: var(--void);
+        font: 10px/1.2 var(--mono);
+        letter-spacing: .2em;
+        text-transform: uppercase;
+        padding-top: 8px;
+      }
+
+      .intro {
+        align-self: end;
+        width: min(100%, 340px);
+        margin: 0 0 clamp(26px, 4vw, 56px);
+        font: 12px/1.5 var(--mono);
+      }
+
+      section { padding: clamp(45px, 9vw, 128px) 0 0; }
+
+      .section-label {
+        display: grid;
+        grid-template-columns: minmax(150px, 24%) 1fr;
+        gap: 24px;
+        align-items: start;
+        margin-bottom: clamp(28px, 4vw, 52px);
+      }
+
+      .section-label > p {
+        margin: 0;
+        padding-top: 2px;
+        border-top: 1px solid var(--void);
+        font: 10px/1.6 var(--mono);
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+
+      .rule { border-top: 1px solid var(--line); }
+
+      .type-list { padding-left: max(0px, 24%); }
+
+      .type-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: end;
+        padding: 16px 0;
+        border-bottom: 1px solid #dedede;
+      }
+
+      .sample { margin: 0; }
+      .sample.display {
+        font-family: var(--display);
+        font-size: clamp(3.4rem, 8vw, 7.5rem);
+        line-height: .85;
+        font-weight: 900;
+        letter-spacing: var(--display-tracking);
+        text-transform: uppercase;
+      }
+      .sample.h2 { font-size: clamp(2rem, 5vw, 4.8rem); line-height: 1; font-weight: 700; letter-spacing: -.06em; }
+      .sample.body { font-size: clamp(1.25rem, 2.4vw, 2.1rem); line-height: 1.1; font-weight: 400; }
+      .sample.mono { font: clamp(1rem, 2vw, 1.65rem)/1.2 var(--mono); }
+
+      .spec {
+        color: var(--void);
+        font: 10px/1.35 var(--mono);
+        letter-spacing: .05em;
+        text-align: right;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .usage-note {
+        padding: 22px 0 0 max(0px, 24%);
+        color: var(--void);
+        font-size: 15px;
+        line-height: 1.45;
+        max-width: 760px;
+      }
+
+      .palette { display: grid; grid-template-columns: repeat(4, 1fr); }
+      .swatch {
+        min-height: clamp(180px, 26vw, 340px);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid rgba(255,255,255,.28);
+      }
+      .swatch:last-child { border-right: 0; }
+      .swatch small, .swatch strong { font: 10px/1.3 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+      .swatch strong { font-weight: 700; }
+      .black { color: white; background: var(--ink); }
+      .void { color: white; background: var(--void); }
+      .haze { color: var(--ink); background: var(--haze); }
+      .bone { color: var(--ink); background: var(--bone); }
+
+      .status {
+        margin: 18px 0 0 max(0px, 24%);
+        color: var(--void);
+        font: 10px/1.5 var(--mono);
+        text-transform: uppercase;
+      }
+
+      .symbols { display: grid; grid-template-columns: repeat(5, minmax(80px, 1fr)); gap: 28px; padding-left: max(0px, 24%); }
+      .symbol {
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        font: clamp(2.5rem, 5vw, 5rem)/1 var(--sans);
+        font-weight: 300;
+      }
+      .symbol.invert { color: white; background: var(--ink); border-color: var(--ink); }
+
+      .surface {
+        min-height: clamp(220px, 31vw, 420px);
+        background-color: var(--ink);
+        background-image: radial-gradient(circle, #383838 1px, transparent 1.1px);
+        background-size: 12px 12px;
+        color: white;
+        display: flex;
+        align-items: end;
+        padding: 18px;
+      }
+      .surface p { margin: 0; font: 10px/1.5 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+
+      .principles {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--line);
+        border: 1px solid var(--line);
+      }
+      .principle { min-height: 190px; padding: 20px; background: var(--paper); }
+      .principle span { font: 10px/1.4 var(--mono); letter-spacing: .06em; }
+      .principle h3 { margin: 44px 0 8px; font-size: 22px; letter-spacing: -.045em; }
+      .principle p { margin: 0; color: var(--void); font-size: 14px; line-height: 1.4; }
+
+      footer { margin-top: clamp(50px, 9vw, 128px); padding-top: 14px; border-top: 1px solid var(--ink); display: flex; justify-content: space-between; gap: 20px; font: 10px/1.4 var(--mono); text-transform: uppercase; }
+
+      .dark-section {
+        margin-top: clamp(30px, 5vw, 70px);
+        padding: clamp(28px, 4vw, 60px);
+        background: var(--void);
+        color: var(--bone);
+      }
+      .dark-section .section-label > p { border-color: var(--bone); }
+      .dark-section .rule { border-color: var(--haze); }
+      .dark-section .type-row { border-color: #484848; }
+      .dark-section .spec, .dark-section .usage-note, .dark-section .status { color: var(--bone); }
+      .dark-section .status { opacity: .82; }
+      .dark-section .symbol { border-color: var(--haze); }
+      .dark-section .symbol.invert { color: var(--ink); background: var(--bone); border-color: var(--bone); }
+      .dark-section .surface { background-color: var(--bone); background-image: radial-gradient(circle, #b6b6b6 1px, transparent 1.1px); color: var(--ink); }
+      .dark-section .principles { background: #595959; border-color: #595959; }
+      .dark-section .principle { background: var(--void); }
+      .dark-section .principle p { color: var(--bone); }
+
+      .contrast-panel { margin: 30px 0 0 max(0px, 24%); }
+      .contrast-heading { margin: 0 0 12px; font: 10px/1.4 var(--mono); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .contrast-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .contrast-card { border: 1px solid var(--void); }
+      .contrast-preview {
+        min-height: 150px;
+        padding: 16px;
+        display: flex;
+        align-items: end;
+        background: repeating-linear-gradient(135deg, #ededed 0 10px, #ffffff 10px 20px);
+        color: var(--ink);
+      }
+      .contrast-preview p { margin: 0; font-size: 21px; font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+      .contrast-meta { padding: 12px; font: 10px/1.5 var(--mono); text-transform: uppercase; }
+      .contrast-meta span { display: block; color: var(--void); }
+      .dark-section .contrast-card { border-color: var(--bone); }
+      .dark-section .contrast-preview { background: repeating-linear-gradient(135deg, #323232 0 10px, #1a1a1a 10px 20px); color: var(--bone); }
+      .dark-section .contrast-meta span { color: var(--bone); opacity: .78; }
+      .contrast-card.light-cta .contrast-preview { background: var(--cta-light); color: var(--paper); }
+      .contrast-card.light-soft .contrast-preview { background: var(--accent-light); color: var(--cta-light); }
+      .dark-section .contrast-card.dark-cta .contrast-preview { background: var(--cta-dark); color: var(--paper); }
+      .dark-section .contrast-card.dark-soft .contrast-preview { background: var(--void); color: var(--accent-dark); }
+
+      .accessibility-rules { margin: 30px 0 0 max(0px, 24%); border-top: 1px solid var(--line); }
+      .accessibility-rules div { display: grid; grid-template-columns: 160px 1fr; gap: 18px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+      .accessibility-rules strong { font: 10px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+      .accessibility-rules p { margin: 0; font-size: 14px; line-height: 1.45; }
+      .dark-section .accessibility-rules { border-color: #595959; }
+      .dark-section .accessibility-rules div { border-color: #595959; }
+
+      .cover-overlays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); margin-left: 0; }
+      .cover-overlay-card { border: 1px solid var(--line); overflow: hidden; }
+      .cover-preview { min-height: clamp(290px, 31vw, 460px); position: relative; display: flex; align-items: end; padding: clamp(20px, 3vw, 42px); overflow: hidden; }
+      .cover-preview .cover-ghost { position: absolute; top: 22%; left: 8%; margin: 0; font-family: var(--display); font-size: clamp(2.5rem, 6vw, 6rem); font-weight: 700; letter-spacing: var(--display-tracking); line-height: .72; text-transform: uppercase; white-space: nowrap; }
+      .cover-preview .cover-title { position: relative; z-index: 1; margin: 0; font-family: var(--display); font-size: clamp(3rem, 6vw, 6.2rem); font-weight: 700; letter-spacing: var(--display-tracking); line-height: .77; text-transform: uppercase; }
+      .cover-light-preview { color: var(--ink); background: var(--paper); }
+      .cover-light-preview .cover-ghost { color: #f1f1f1; }
+      .cover-dark-preview { color: var(--bone); background: var(--void); }
+      .cover-dark-preview .cover-ghost { color: var(--accent-dark); opacity: .16; }
+      .cover-overlay-meta { padding: 14px; border-top: 1px solid var(--line); font: 10px/1.55 var(--mono); text-transform: uppercase; }
+      .cover-overlay-meta span { display: block; color: var(--void); }
+      .dark-section .cover-overlay-card { border-color: var(--bone); }
+      .dark-section .cover-overlay-meta { border-color: var(--haze); }
+      .dark-section .cover-overlay-meta span { color: var(--bone); opacity: .82; }
+
+      .dark-mode {
+        width: 100vw;
+        margin: clamp(65px, 10vw, 140px) calc(50% - 50vw) 0;
+        padding: clamp(44px, 7vw, 100px) max(22px, calc((100vw - 1515px) / 2 + 44px));
+        background: var(--void);
+        color: var(--bone);
+      }
+      .dark-masthead {
+        min-height: min(60vw, 760px);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        position: relative;
+        border-bottom: 1px solid var(--haze);
+      }
+      .dark-masthead .wordmark { color: var(--bone); }
+      .dark-masthead .ghost-word { color: var(--accent-dark); opacity: .16; }
+      .dark-masthead .edition { color: var(--accent-dark); }
+      .dark-masthead .intro { color: var(--bone); }
+      .dark-masthead > :not(.ghost-word) { position: relative; z-index: 1; }
+      .mode-intro { margin: 0 0 clamp(44px, 7vw, 96px); font: 10px/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+      .dark-mode .dark-section { margin-top: clamp(58px, 10vw, 140px); padding: 0; background: transparent; }
+      .dark-mode .dark-section:first-of-type { margin-top: 0; }
+
+      @media (max-width: 680px) {
+        .masthead { min-height: 560px; }
+        .dark-masthead { min-height: 560px; }
+        .section-label { grid-template-columns: 1fr; gap: 10px; }
+        .section-label > p { width: 180px; }
+        .type-list, .usage-note, .status, .symbols { padding-left: 0; margin-left: 0; }
+        .contrast-panel, .accessibility-rules { margin-left: 0; }
+        .symbols { gap: 9px; }
+        .palette { grid-template-columns: repeat(2, 1fr); }
+        .contrast-grid { grid-template-columns: 1fr; }
+        .accessibility-rules div { grid-template-columns: 1fr; gap: 4px; }
+        .cover-overlays { grid-template-columns: 1fr; }
+        .dark-mode { padding-right: 22px; padding-left: 22px; }
+        .swatch { min-height: 180px; }
+        .principles { grid-template-columns: 1fr; }
+        .intro { font-size: 10px; }
+        footer { flex-direction: column; }
+      }
+
+      @media print {
+        .sheet { max-width: none; padding: 12mm; }
+        section { break-inside: avoid; }
+      }
+      html { scroll-behavior: auto; scrollbar-color: #8a4dff #f5f5f5; }
+      @media (max-width: 680px) {
+        .wordmark, .ghost-word { font-size: clamp(2.75rem, 13vw, 5.4rem); }
+        .type-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        .spec { text-align: left; white-space: normal; }
+        .sample.mono { overflow-wrap: anywhere; }
+        .symbols { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .symbol { font-size: clamp(1.5rem, 6vw, 2.5rem); }
+        .cover-title, .cover-ghost { overflow-wrap: anywhere; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="masthead">
+        <p class="ghost-word" aria-hidden="true">Danta</p>
+        <div>
+          <h1 class="wordmark"><span>Space</span><span>Danta</span></h1>
+        </div>
+        <p class="edition">Space Danta · Design System · v0.1</p>
+        <p class="intro">Un sistema visual para un studio donde tecnología, creatividad y oficio visual convergen. Precisión técnica. <strong>Dare to Create.</strong></p>
+      </header>
+
+      <section aria-labelledby="type-title">
+        <div class="section-label">
+          <p id="type-title">Typeface 01 / Primary</p>
+          <div class="rule"></div>
+        </div>
+        <div class="type-list">
+          <article class="type-row">
+            <p class="sample display">Dare Create</p>
+            <p class="spec">Panchang / Bold<br>H1 · uppercase · tracking +0.025em</p>
+          </article>
+          <article class="type-row">
+            <p class="sample h2">Experiencias que se sostienen en el proceso.</p>
+            <p class="spec">General Sans / Bold<br>H2 · títulos extensos</p>
+          </article>
+          <article class="type-row">
+            <p class="sample body">Tecnología, creatividad y oficio visual.</p>
+            <p class="spec">General Sans / Regular<br>Body · texto principal</p>
+          </article>
+          <article class="type-row">
+            <p class="sample mono">COMP_023 · MAYA → SUBSTANCE → UNREAL · 14D</p>
+            <p class="spec">Fira Mono / Medium<br>Body 2 · metadata</p>
+          </article>
+        </div>
+        <p class="usage-note">Panchang se reserva para mensajes cortos y contundentes. Usa tracking +0.025em: las letras nunca se tocan. Si un título necesita más de dos palabras, pasa a General Sans Bold. Fira Mono señala datos, herramientas, captions y nomenclatura de estudio.</p>
+      </section>
+
+      <section aria-labelledby="palette-title">
+        <div class="section-label">
+          <p id="palette-title">Palette / Grayscale</p>
+          <div class="rule"></div>
+        </div>
+        <div class="palette" aria-label="Escala de grises propuesta">
+          <div class="swatch black"><small>01</small><strong>#000000<br>Pitch Black</strong></div>
+          <div class="swatch void"><small>02</small><strong>#1A1A1A<br>Ink Void</strong></div>
+          <div class="swatch haze"><small>03</small><strong>#999999<br>Ghost Haze</strong></div>
+          <div class="swatch bone"><small>04</small><strong>#F5F5F5<br>Bleached Bone</strong></div>
+        </div>
+        <p class="status">Estado: propuesta visual tomada de la referencia. Blanco #FFF y negro #000 están definidos; la escala de grises requiere aprobación de marca.</p>
+        <div class="contrast-panel" aria-labelledby="contrast-title">
+          <p class="contrast-heading" id="contrast-title">Contrast colors / Light mode</p>
+          <div class="contrast-grid">
+            <article class="contrast-card light-cta">
+              <div class="contrast-preview"><p>CTA<br>#7037E0</p></div>
+              <div class="contrast-meta"><span>CTA light · texto #FFF</span>6.34:1 · AA</div>
+            </article>
+            <article class="contrast-card light-soft">
+              <div class="contrast-preview"><p>SOFT<br>#F0EBFF</p></div>
+              <div class="contrast-meta"><span>Surface light · texto #7037E0</span>5.44:1 · AA</div>
+            </article>
+          </div>
+          <p class="status">Uso light: #7037E0 para CTA y enlaces prioritarios. #F0EBFF funciona como superficie de acento; no se usa como texto sobre blanco.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="glyph-title">
+        <div class="section-label">
+          <p id="glyph-title">Glyphs / Geometric</p>
+          <div class="rule"></div>
+        </div>
+        <div class="symbols" aria-label="Símbolos de apoyo exploratorios">
+          <div class="symbol" aria-label="Cuadrado">□</div>
+          <div class="symbol" aria-label="Círculo">○</div>
+          <div class="symbol" aria-label="Triángulo">△</div>
+          <div class="symbol" aria-label="Cruz">×</div>
+          <div class="symbol invert" aria-label="Punto">●</div>
+        </div>
+        <p class="status">Símbolos exploratorios: no sustituyen un logo ni constituyen un sistema de marca aprobado.</p>
+      </section>
+
+      <section aria-labelledby="surface-title">
+        <div class="section-label">
+          <p id="surface-title">Surfaces / Tactile</p>
+          <div class="rule"></div>
+        </div>
+        <div class="surface"><p>Pattern ref: SD-GRID-001 / Technical field</p></div>
+      </section>
+
+      <section aria-labelledby="principles-title">
+        <div class="section-label">
+          <p id="principles-title">Visual Behaviour</p>
+          <div class="rule"></div>
+        </div>
+        <div class="principles">
+          <article class="principle"><span>01 / CONTRAST</span><h3>Alto contraste</h3><p>Blanco, negro y grises oscuros sostienen un lenguaje sobrio y editorial.</p></article>
+          <article class="principle"><span>02 / HIERARCHY</span><h3>Un foco por bloque</h3><p>El resultado, el frame o el dato técnico lideran; el resto respalda.</p></article>
+          <article class="principle"><span>03 / EVIDENCE</span><h3>Proceso visible</h3><p>Metadata, pipeline e iteración funcionan como prueba del oficio.</p></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="accessibility-title">
+        <div class="section-label">
+          <p id="accessibility-title">Accessibility / Contrast</p>
+          <div class="rule"></div>
+        </div>
+        <div class="accessibility-rules">
+          <div><strong>Texto regular</strong><p>Debe alcanzar al menos 4.5:1 contra su fondo. Aplica también a placeholder, hover y focus.</p></div>
+          <div><strong>Texto grande</strong><p>Puede usar un mínimo de 3:1 solo desde 24 px regular o 18.5 px en negrita; para Panchang, se prefiere superar ese mínimo por sus formas display.</p></div>
+          <div><strong>UI y gráficos</strong><p>Controles, bordes de componentes, iconos informativos y estados de foco deben alcanzar al menos 3:1 frente a colores adyacentes.</p></div>
+          <div><strong>Uso de color</strong><p>Ningún estado o dato se comunica solo por color. Añade texto, icono, patrón o cambio de forma; define siempre color de texto y color de fondo juntos.</p></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cover-overlay-title">
+        <div class="section-label">
+          <p id="cover-overlay-title">Cover / Overlays</p>
+          <div class="rule"></div>
+        </div>
+        <div class="cover-overlays">
+          <article class="cover-overlay-card">
+            <div class="cover-preview cover-light-preview"><p class="cover-ghost" aria-hidden="true">Danta</p><p class="cover-title">Space<br>Danta</p></div>
+            <div class="cover-overlay-meta"><span>Light cover · ghost type #F1F1F1 / 100%</span>Decorative layer · paper #FFF</div>
+          </article>
+          <article class="cover-overlay-card">
+            <div class="cover-preview cover-light-preview"><p class="cover-ghost" aria-hidden="true"> We Create</p><p class="cover-title">We<br>Ship</p></div>
+            <div class="cover-overlay-meta"><span>Light cover · ghost type #F1F1F1 / 100%</span>Decorative layer · contenido #000000</div>
+          </article>
+        </div>
+        <div class="accessibility-rules">
+          <div><strong>Orden de capas</strong><p>Ghost type en capa 0; marca, edición y copy esencial en capa 1. La capa decorativa nunca compite con la lectura.</p></div>
+          <div><strong>Opacidad</strong><p>Light: `#F1F1F1` al 100% sobre blanco. Dark: `#C9B0FF` al 16% sobre Ink Void. No usar estas opacidades para texto funcional.</p></div>
+          <div><strong>Casos aprobados</strong><p>Portada de brandbook, apertura de deck, introducción de caso y landing hero sin imagen de fondo. Aplicar una sola palabra fantasma por composición.</p></div>
+          <div><strong>Casos no permitidos</strong><p>No aplicar ghost type sobre CTA, texto de lectura, navegación, video o foto sin una validación de contraste específica.</p></div>
+        </div>
+      </section>
+
+      <div class="dark-mode" aria-label="Sistema visual en modo oscuro">
+        <header class="dark-masthead">
+          <p class="ghost-word" aria-hidden="true">Danta</p>
+          <div>
+            <h2 class="wordmark"><span>Space</span><span>Danta</span></h2>
+          </div>
+          <p class="edition">Space Danta · Design System · Mode 02 / Dark</p>
+          <p class="intro">El mismo sistema, sobre <strong>Ink Void.</strong> Bleached Bone sostiene la lectura; el violeta aparece solo donde la acción o el estado lo justifican.</p>
+        </header>
+        <p class="mode-intro">Mode 02 / Dark · Ink Void as primary canvas</p>
+      <section class="dark-section" aria-labelledby="dark-type-title">
+        <div class="section-label">
+          <p id="dark-type-title">Typeface 01 / Dark mode</p>
+          <div class="rule"></div>
+        </div>
+        <div class="type-list">
+          <article class="type-row"><p class="sample display">Dare Create</p><p class="spec">Panchang / Bold<br>H1 · uppercase · tracking +0.025em</p></article>
+          <article class="type-row"><p class="sample h2">Experiencias que se sostienen en el proceso.</p><p class="spec">General Sans / Bold<br>H2 · títulos extensos</p></article>
+          <article class="type-row"><p class="sample body">Tecnología, creatividad y oficio visual.</p><p class="spec">General Sans / Regular<br>Body · texto principal</p></article>
+          <article class="type-row"><p class="sample mono">COMP_023 · MAYA → SUBSTANCE → UNREAL · 14D</p><p class="spec">Fira Mono / Medium<br>Body 2 · metadata</p></article>
+        </div>
+        <p class="usage-note">En modo oscuro, el contenido se presenta sobre Ink Void. Panchang conserva tracking +0.025em para que sus formas no se toquen. El texto funcional usa Bleached Bone; Ghost Haze se reserva para elementos secundarios que superen el contraste requerido.</p>
+      </section>
+
+      <section class="dark-section" aria-labelledby="dark-palette-title">
+        <div class="section-label">
+          <p id="dark-palette-title">Palette / Dark mode</p>
+          <div class="rule"></div>
+        </div>
+        <div class="palette" aria-label="Escala de grises en modo oscuro">
+          <div class="swatch bone"><small>01</small><strong>#F5F5F5<br>Bleached Bone</strong></div>
+          <div class="swatch haze"><small>02</small><strong>#999999<br>Ghost Haze</strong></div>
+          <div class="swatch void"><small>03</small><strong>#1A1A1A<br>Ink Void</strong></div>
+          <div class="swatch black"><small>04</small><strong>#000000<br>Pitch Black</strong></div>
+        </div>
+        <div class="contrast-panel" aria-labelledby="dark-contrast-title">
+          <p class="contrast-heading" id="dark-contrast-title">Contrast colors / Dark mode</p>
+          <div class="contrast-grid">
+            <article class="contrast-card dark-cta"><div class="contrast-preview"><p>CTA<br>#8A4DFF</p></div><div class="contrast-meta"><span>CTA dark · texto #FFF</span>4.58:1 · AA</div></article>
+            <article class="contrast-card dark-soft"><div class="contrast-preview"><p>SOFT<br>#C9B0FF</p></div><div class="contrast-meta"><span>Acento #C9B0FF sobre #1A1A1A</span>9.23:1 · AAA</div></article>
+          </div>
+          <p class="status">Uso dark: #8A4DFF se reserva para CTA con texto blanco. #C9B0FF destaca estados seleccionados, iconos o texto de acento sobre Ink Void; no se usa como superficie de botón.</p>
+        </div>
+      </section>
+
+      <section class="dark-section" aria-labelledby="dark-glyph-title">
+        <div class="section-label">
+          <p id="dark-glyph-title">Glyphs / Dark mode</p>
+          <div class="rule"></div>
+        </div>
+        <div class="symbols" aria-label="Símbolos de apoyo exploratorios sobre fondo oscuro">
+          <div class="symbol" aria-label="Cuadrado">□</div>
+          <div class="symbol" aria-label="Círculo">○</div>
+          <div class="symbol" aria-label="Triángulo">△</div>
+          <div class="symbol" aria-label="Cruz">×</div>
+          <div class="symbol invert" aria-label="Punto">●</div>
+        </div>
+        <p class="status">Los símbolos no transmiten estado por sí solos: en interfaces deben ir acompañados por un label o texto alternativo.</p>
+      </section>
+
+      <section class="dark-section" aria-labelledby="dark-surface-title">
+        <div class="section-label">
+          <p id="dark-surface-title">Surfaces / Dark mode</p>
+          <div class="rule"></div>
+        </div>
+        <div class="surface"><p>Pattern ref: SD-GRID-001 / Inverse technical field</p></div>
+      </section>
+
+      <section class="dark-section" aria-labelledby="dark-principles-title">
+        <div class="section-label">
+          <p id="dark-principles-title">Visual Behaviour / Dark mode</p>
+          <div class="rule"></div>
+        </div>
+        <div class="principles">
+          <article class="principle"><span>01 / CONTRAST</span><h3>Alto contraste</h3><p>El texto esencial usa Bleached Bone sobre Ink Void; evita grises tenues en copy funcional.</p></article>
+          <article class="principle"><span>02 / HIERARCHY</span><h3>Un foco por bloque</h3><p>La jerarquía se conserva por tamaño, peso y espaciado, no solo por variaciones de color.</p></article>
+          <article class="principle"><span>03 / EVIDENCE</span><h3>Proceso visible</h3><p>Metadata y pipeline siguen siendo información legible, incluso sobre las superficies más oscuras.</p></article>
+        </div>
+      </section>
+
+      <section class="dark-section" aria-labelledby="dark-accessibility-title">
+        <div class="section-label">
+          <p id="dark-accessibility-title">Accessibility / Dark mode</p>
+          <div class="rule"></div>
+        </div>
+        <div class="accessibility-rules">
+          <div><strong>Texto regular</strong><p>Debe alcanzar al menos 4.5:1 contra Ink Void o contra la superficie oscura definida.</p></div>
+          <div><strong>Texto grande</strong><p>El mínimo es 3:1, pero las tipografías display deben evaluarse a tamaño real y con contraste adicional si lo requieren.</p></div>
+          <div><strong>CTA violeta</strong><p>`#8A4DFF` usa texto blanco; no reduzcas su opacidad ni añadas overlays que disminuyan su ratio AA.</p></div>
+          <div><strong>Estado y foco</strong><p>Usa `#C9B0FF` sobre Ink Void acompañado de texto, icono o forma. El color no comunica un estado por sí solo.</p></div>
+        </div>
+      </section>
+      <section class="dark-section" aria-labelledby="dark-cover-overlay-title">
+        <div class="section-label">
+          <p id="dark-cover-overlay-title">Cover / Overlays / Dark</p>
+          <div class="rule"></div>
+        </div>
+        <div class="cover-overlays">
+          <article class="cover-overlay-card">
+            <div class="cover-preview cover-dark-preview"><p class="cover-ghost" aria-hidden="true">Danta</p><p class="cover-title">Space<br>Danta</p></div>
+            <div class="cover-overlay-meta"><span>Ghost type #C9B0FF / 16%</span>Panchang tracking +0.025em · detrás del contenido</div>
+          </article>
+          <article class="cover-overlay-card">
+            <div class="cover-preview cover-dark-preview"><p class="cover-ghost" aria-hidden="true">Create</p><p class="cover-title">We<br>Ship</p></div>
+            <div class="cover-overlay-meta"><span>Ghost type #C9B0FF / 16%</span>Panchang tracking +0.025em · contenido #F5F5F5</div>
+          </article>
+        </div>
+        <p class="status">Caso de uso: hero o apertura de caso con fondo liso. El violeta no se opaca ni se superpone sobre CTA, navegación o copy funcional.</p>
+      </section>
+      </div>
+
+      <footer>
+        <span>Space Danta / Dare to Create</span>
+        <span>Base: raw_data/guia-tipografica.md</span>
+      </footer>
+    </main>
+  </body>
+</html>

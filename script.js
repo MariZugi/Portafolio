@@ -6,14 +6,13 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const work = document.querySelector('.work');
 const projectNote = document.querySelector('#project-note');
 const placeholderNote = 'Projects will be added here.';
-const projectVideos = Array.from(document.querySelectorAll('.work video'));
+const projectVideos = Array.from(document.querySelectorAll('.portfolio video'));
 const description = document.querySelector('#category-description');
 const generalDescription = description.textContent;
 const WORD_INTERVAL_MS = 120;
 const categoryDescriptions = {
-  'tab-social': 'I translate brand stories into visual content shaped by their audiences, combining thoughtful composition, clear communication, and audiovisual storytelling.',
-  'tab-multimedia': 'I turn research and creative concepts into video, interactive visuals, and multimedia experiences, connecting people, stories, art, and technology.',
-  'tab-3d': 'I bring ideas into three dimensions, building 3D elements and blending them with live-action footage to create visual stories rooted in each project’s concept.',
+  'tab-multimedia': 'I create audiovisual content through CGI, 3D production, and AI-assisted creative workflows, connecting visual concepts with moving images.',
+  'tab-interactive': 'Explore interactive experiences through digital interfaces, live visuals, and participation.',
 };
 
 function renderSplitText(element, text, startDelay = 0) {
@@ -89,6 +88,7 @@ function activateTab(tab, force = false) {
 }
 
 projectVideos.forEach((video) => {
+  if (video.matches('[data-autoplay-preview]')) return;
   let hoverPlayback = false;
 
   video.addEventListener('pointerenter', (event) => {
@@ -457,3 +457,98 @@ if (graphicDialog) {
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) graphicDialog.close();
   });
 }
+
+// Workflow filters are independent from the two main portfolio tabs.
+document.querySelectorAll('[data-filter-group]').forEach((group) => {
+  const buttons = Array.from(group.querySelectorAll('[data-filter]'));
+  const sections = Array.from(document.querySelectorAll('[data-filter-content]'))
+    .filter((section) => section.dataset.filterContent === group.dataset.filterGroup);
+  function selectFilter(button) {
+    buttons.forEach((candidate) => candidate.setAttribute('aria-pressed', String(candidate === button)));
+    sections.forEach((section) => {
+      section.hidden = section.dataset.category !== button.dataset.filter;
+      if (section.hidden) section.querySelectorAll('video').forEach((video) => video.pause());
+    });
+    const panel = group.closest('[role="tabpanel"]');
+    projectNote.textContent = `${panel.querySelector('h2').textContent} · ${button.textContent}`;
+    if (group.dataset.filterGroup === 'multimedia') updateReel();
+  }
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => selectFilter(button));
+    button.addEventListener('keydown', (event) => {
+      let nextIndex;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % buttons.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + buttons.length) % buttons.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      buttons[nextIndex].focus();
+      selectFilter(buttons[nextIndex]);
+    });
+  });
+});
+
+document.querySelectorAll('details').forEach((collection) => {
+  collection.addEventListener('toggle', () => {
+    if (!collection.open) collection.querySelectorAll('video').forEach((video) => video.pause());
+    if (collection.classList.contains('video-collection')) updateReel();
+  });
+});
+
+// Direct links to UI/UX projects reveal their containing tab and filter.
+function revealLinkedCase() {
+  const id = location.hash.slice(1);
+  const filters = {
+    'space-danta-system-title': 'uiux',
+    'multimedia-bible-title': 'uiux',
+    'live-experiences-title': 'live',
+  };
+  if (!filters[id]) return;
+  activateTab(document.querySelector('#tab-interactive'), true);
+  document.querySelector(`[data-filter-group="interactive"] [data-filter="${filters[id]}"]`).click();
+  requestAnimationFrame(() => {
+    const target = document.getElementById(id);
+    (target.closest('article') || target).scrollIntoView({ block: 'start' });
+  });
+}
+window.addEventListener('hashchange', revealLinkedCase);
+revealLinkedCase();
+
+// Silent walkthroughs start when visible and pause outside the active section.
+document.querySelectorAll('[data-autoplay-preview]').forEach((video) => {
+  let onScreen = false;
+  let pausedByUser = false;
+  let automaticPause = false;
+  function syncPreview() {
+    const visible = onScreen && !document.hidden && !video.closest('[hidden]');
+    if (!visible) {
+      if (!video.paused) {
+        automaticPause = true;
+        video.pause();
+      }
+      return;
+    }
+    if (pausedByUser || !video.paused) return;
+    video.muted = true;
+    video.play().catch(() => {});
+  }
+  video.muted = true;
+  video.defaultMuted = true;
+  video.defaultPlaybackRate = Number(video.dataset.playbackRate) || 1;
+  video.playbackRate = video.defaultPlaybackRate;
+  video.addEventListener('loadedmetadata', () => { video.playbackRate = video.defaultPlaybackRate; });
+  video.pause();
+  video.addEventListener('pause', () => {
+    if (automaticPause) { automaticPause = false; return; }
+    if (onScreen && !document.hidden && !video.closest('[hidden]')) pausedByUser = true;
+  });
+  video.addEventListener('play', () => { pausedByUser = false; });
+  new IntersectionObserver((entries) => {
+    onScreen = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.15;
+    syncPreview();
+  }, { threshold: 0.15 }).observe(video);
+  const panel = video.closest('[role="tabpanel"]');
+  new MutationObserver(syncPreview).observe(panel, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  document.addEventListener('visibilitychange', syncPreview);
+});

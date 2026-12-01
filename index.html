@@ -4,10 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
-    <meta name="description" content="Mariana Zuluaga Giraldo. Creative designer and Designer Engineer working across visual, multimedia, and 3D design.">
+    <meta name="description" content="Mariana Zuluaga Giraldo. Creative designer and Designer Engineer working across visual design, multimedia, CGI/VFX, and UI/UX.">
     <title>Mariana Zuluaga · Portfolio</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
+    <script src="design-system-preview.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#trabajos">Skip to projects</a>
@@ -33,25 +34,397 @@
       </section>
 
       <section class="work" id="trabajos" aria-label="Explore projects">
-        <div class="categories" role="tablist" aria-label="Design disciplines">
-          <button class="category" id="tab-social" type="button" role="tab" aria-selected="true" aria-controls="panel-social" tabindex="0">
-            <span>Social media</span>
+        <div class="categories" role="tablist" aria-label="Explore portfolio areas">
+          <button class="category" id="tab-multimedia" type="button" role="tab" aria-selected="true" aria-controls="panel-multimedia" tabindex="0">
+            <span>Multimedia Design</span>
             <span class="category-line" aria-hidden="true"></span>
           </button>
-          <button class="category" id="tab-multimedia" type="button" role="tab" aria-selected="false" aria-controls="panel-multimedia" tabindex="-1">
-            <span>Multimedia design</span>
-            <span class="category-line" aria-hidden="true"></span>
-          </button>
-          <button class="category" id="tab-3d" type="button" role="tab" aria-selected="false" aria-controls="panel-3d" tabindex="-1">
-            <span>3D design</span>
+          <button class="category" id="tab-interactive" type="button" role="tab" aria-selected="false" aria-controls="panel-interactive" tabindex="-1">
+            <span>Interactive Experiences</span>
             <span class="category-line" aria-hidden="true"></span>
           </button>
         </div>
 
         <div class="project-stage" role="group" aria-label="Project preview" aria-describedby="project-note">
-          <section class="project-panel" id="panel-social" data-note="Space Danta &amp; MiKefir · Brand projects and graphic pieces." role="tabpanel" aria-labelledby="tab-social" tabindex="0">
+          <section class="project-panel" id="panel-multimedia" data-note="Selected results · Explore the video collection and creative workflows." role="tabpanel" aria-labelledby="tab-multimedia" tabindex="0">
             <div class="panel-heading">
-              <h2>Social media</h2>
+              <h2>Multimedia Design</h2>
+              <p>Visual storytelling through moving images.</p>
+            </div>
+            <div class="case-filters" role="group" aria-label="Multimedia workflows" data-filter-group="multimedia">
+              <button type="button" class="case-filter" data-filter="all" aria-pressed="true">Selected Results</button>
+              <button type="button" class="case-filter" data-filter="ai" aria-pressed="false">AI Creative Workflows</button>
+              <button type="button" class="case-filter" data-filter="cgi" aria-pressed="false">CGI / 3D / VFX Workflows</button>
+            </div>
+            <div data-filter-content="multimedia" data-category="all">
+              <div class="section-intro"><h3>Selected Results</h3><p>Four selected audiovisual projects produced at Space Danta.</p></div>
+              <div class="selected-results">
+                <figure class="selected-result" data-original-position="3" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.jpg" aria-label="Casa Latina · Junk Journal">
+                  <source src="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4">Watch Casa Latina · Junk Journal</a>
+                </video>
+                <figcaption><h4>Casa Latina · Junk Journal</h4><p class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina</p><span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+                <figure class="selected-result" data-original-position="9" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.jpg" aria-label="LaTobonShow · Casa Spotify">
+                  <source src="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4">Watch LaTobonShow · Casa Spotify</a>
+                </video>
+                <figcaption><h4>LaTobonShow · Casa Spotify</h4><p class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for LaTobonShow</p><span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+                <figure class="selected-result" data-original-position="12" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.jpg" aria-label="Malva · Salomon × MM6">
+                  <source src="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4">Watch Malva · Salomon × MM6</a>
+                </video>
+                <figcaption><h4>Malva · Salomon × MM6</h4><p class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</p><span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+                <figure class="selected-result" data-original-position="16" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_03%20%282%29.jpg" aria-label="Blush Bar">
+                  <source src="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4">Watch Blush Bar</a>
+                </video>
+                <figcaption><h4>Blush Bar</h4><p class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar</p><span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+              </div>
+              <details class="video-collection">
+                <summary>Explore the full video collection <span>17 projects</span></summary>
+            <div class="mosaic mosaic-multimedia" id="multimedia-reels" tabindex="0" role="region" aria-label="Multimedia video gallery">
+              <figure class="tile video-tile" data-original-position="1" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.jpg" aria-label="20260103 MLV CARNAV BQLLA CARROZA FINAL 02">
+                  <source src="proyectos/multimedia/optimizados/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="2" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260201%20MLV%20HEART%20LOCKS_FINAL_01.jpg" aria-label="20260201 MLV HEART LOCKS FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260201%20MLV%20HEART%20LOCKS_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260201%20MLV%20HEART%20LOCKS_FINAL_01.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="3" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.jpg" aria-label="20260301 CL JUNK JOURNAL 01 FINAL 03">
+                  <source src="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="4" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20FACES%20CHILE%20FOOH_FINAL_01.jpg" aria-label="20260301 FACES CHILE FOOH FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260301%20FACES%20CHILE%20FOOH_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20FACES%20CHILE%20FOOH_FINAL_01.mp4">Watch video for Faces</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Faces<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="5" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20MLV%20THG_FINAL_04.jpg" aria-label="20260301 MLV THG FINAL 04">
+                  <source src="proyectos/multimedia/optimizados/20260301%20MLV%20THG_FINAL_04.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20MLV%20THG_FINAL_04.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="6" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260303%20CL%20WT%20INF%2003_FINAL_06.jpg" aria-label="20260303 CL WT INF 03 FINAL 06">
+                  <source src="proyectos/multimedia/optimizados/20260303%20CL%20WT%20INF%2003_FINAL_06.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260303%20CL%20WT%20INF%2003_FINAL_06.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="7" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.jpg" aria-label="20260401 CL WT MAROCCO 01-INF FINAL 02">
+                  <source src="proyectos/multimedia/optimizados/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="8" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260501%20CL%20GLOBOS_FINAL_01.jpg" aria-label="20260501 CL GLOBOS FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260501%20CL%20GLOBOS_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260501%20CL%20GLOBOS_FINAL_01.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="9" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.jpg" aria-label="20260502 LT CASA SPOTIFY FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4">Watch video for LaTobonShow</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for LaTobonShow<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="10" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260701%20FACES%20COLOMBIAMODA_FINAL_05.jpg" aria-label="20260701 FACES COLOMBIAMODA FINAL 05">
+                  <source src="proyectos/multimedia/optimizados/20260701%20FACES%20COLOMBIAMODA_FINAL_05.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260701%20FACES%20COLOMBIAMODA_FINAL_05.mp4">Watch video for Faces</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Faces<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="11" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.jpg" aria-label="20260701 SPTL ADIDAS HYPER FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.mp4">Watch video for Sportline</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Sportline<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="12" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.jpg" aria-label="20260901 MLV SALOMON X MM6 FOOH FINAL 02">
+                  <source src="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="13" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.jpg" aria-label="20260902 MLV PASAPORTE MADRID FINAL 03">
+                  <source src="proyectos/multimedia/optimizados/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="14" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/BBNAV_FINAL_1080x1920_SINBANNER_20261109.jpg" aria-label="BBNAV FINAL 1080x1920 SINBANNER 20261109">
+                  <source src="proyectos/multimedia/optimizados/BBNAV_FINAL_1080x1920_SINBANNER_20261109.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/BBNAV_FINAL_1080x1920_SINBANNER_20261109.mp4">Watch video for Blush bar</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="15" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_02%20%282%29.jpg" aria-label="FINAL 02 (2)">
+                  <source src="proyectos/multimedia/optimizados/FINAL_02%20%282%29.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_02%20%282%29.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="16" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_03%20%282%29.jpg" aria-label="FINAL 03 (2)">
+                  <source src="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4">Watch video for Blush bar</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+              <figure class="tile video-tile" data-original-position="17" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_09.jpg" aria-label="FINAL 09">
+                  <source src="proyectos/multimedia/optimizados/FINAL_09.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_09.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+            </div>
+            <div class="reel-navigation" aria-label="Video navigation">
+              <button type="button" id="reel-previous" aria-label="Previous video" aria-controls="multimedia-reels"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 13 6-6 6 6M12 7v11"/></svg></button>
+              <span class="reel-position" id="reel-position" role="status" aria-live="polite">1 / 17</span>
+              <button type="button" id="reel-next" aria-label="Next video" aria-controls="multimedia-reels"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 11 6 6 6-6M12 17V6"/></svg></button>
+              <button type="button" id="reel-playback" aria-label="Play video" aria-controls="multimedia-reels"><svg class="icon" data-icon="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 11 7-11 7Z"/></svg><svg class="icon" data-icon="pause" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>
+              <button type="button" id="reel-sound" aria-label="Turn sound on" aria-pressed="false" aria-controls="multimedia-reels"><svg class="icon" data-icon="muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4ZM16 9l5 6M21 9l-5 6"/></svg><svg class="icon" data-icon="sound" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button>
+            </div>
+            <p class="reel-instruction" id="reel-instruction">Swipe up for the next video · Tap video to pause</p>
+              </details>
+            </div>
+            <section class="workflow-results" data-filter-content="multimedia" data-category="ai" aria-labelledby="ai-workflows-title" hidden>
+              <div class="section-intro"><h3 id="ai-workflows-title">AI Creative Workflows</h3><p>Audiovisual projects incorporating AI into the creative process.</p><p class="workflow-count">5 projects</p></div>
+              <div class="workflow-gallery">
+<figure class="tile video-tile" data-original-position="14" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/BBNAV_FINAL_1080x1920_SINBANNER_20261109.jpg" aria-label="BBNAV FINAL 1080x1920 SINBANNER 20261109">
+                  <source src="proyectos/multimedia/optimizados/BBNAV_FINAL_1080x1920_SINBANNER_20261109.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/BBNAV_FINAL_1080x1920_SINBANNER_20261109.mp4">Watch video for Blush bar</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="16" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_03%20%282%29.jpg" aria-label="FINAL 03 (2)">
+                  <source src="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4">Watch video for Blush bar</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="15" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_02%20%282%29.jpg" aria-label="FINAL 02 (2)">
+                  <source src="proyectos/multimedia/optimizados/FINAL_02%20%282%29.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_02%20%282%29.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="17" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_09.jpg" aria-label="FINAL 09">
+                  <source src="proyectos/multimedia/optimizados/FINAL_09.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/FINAL_09.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="11" data-workflow="ai">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.jpg" aria-label="20260701 SPTL ADIDAS HYPER FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.mp4">Watch video for Sportline</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Sportline<span class="workflow-tag">AI-assisted workflow</span></figcaption>
+              </figure>
+              </div>
+            </section>
+            <section class="workflow-results" data-filter-content="multimedia" data-category="cgi" aria-labelledby="cgi-workflows-title" hidden>
+              <div class="section-intro"><h3 id="cgi-workflows-title">CGI / 3D / VFX Workflows</h3><p>CGI, 3D, and VFX production for brand content.</p><p class="workflow-count">12 projects</p></div>
+              <div class="workflow-gallery">
+<figure class="tile video-tile" data-original-position="1" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.jpg" aria-label="20260103 MLV CARNAV BQLLA CARROZA FINAL 02">
+                  <source src="proyectos/multimedia/optimizados/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="2" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260201%20MLV%20HEART%20LOCKS_FINAL_01.jpg" aria-label="20260201 MLV HEART LOCKS FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260201%20MLV%20HEART%20LOCKS_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260201%20MLV%20HEART%20LOCKS_FINAL_01.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="3" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.jpg" aria-label="20260301 CL JUNK JOURNAL 01 FINAL 03">
+                  <source src="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="4" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20FACES%20CHILE%20FOOH_FINAL_01.jpg" aria-label="20260301 FACES CHILE FOOH FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260301%20FACES%20CHILE%20FOOH_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20FACES%20CHILE%20FOOH_FINAL_01.mp4">Watch video for Faces</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Faces<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="5" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20MLV%20THG_FINAL_04.jpg" aria-label="20260301 MLV THG FINAL 04">
+                  <source src="proyectos/multimedia/optimizados/20260301%20MLV%20THG_FINAL_04.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260301%20MLV%20THG_FINAL_04.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="6" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260303%20CL%20WT%20INF%2003_FINAL_06.jpg" aria-label="20260303 CL WT INF 03 FINAL 06">
+                  <source src="proyectos/multimedia/optimizados/20260303%20CL%20WT%20INF%2003_FINAL_06.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260303%20CL%20WT%20INF%2003_FINAL_06.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="7" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.jpg" aria-label="20260401 CL WT MAROCCO 01-INF FINAL 02">
+                  <source src="proyectos/multimedia/optimizados/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="8" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260501%20CL%20GLOBOS_FINAL_01.jpg" aria-label="20260501 CL GLOBOS FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260501%20CL%20GLOBOS_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260501%20CL%20GLOBOS_FINAL_01.mp4">Watch video for Casa Latina</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="9" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.jpg" aria-label="20260502 LT CASA SPOTIFY FINAL 01">
+                  <source src="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4">Watch video for LaTobonShow</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for LaTobonShow<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="10" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260701%20FACES%20COLOMBIAMODA_FINAL_05.jpg" aria-label="20260701 FACES COLOMBIAMODA FINAL 05">
+                  <source src="proyectos/multimedia/optimizados/20260701%20FACES%20COLOMBIAMODA_FINAL_05.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260701%20FACES%20COLOMBIAMODA_FINAL_05.mp4">Watch video for Faces</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Faces<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="12" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.jpg" aria-label="20260901 MLV SALOMON X MM6 FOOH FINAL 02">
+                  <source src="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+<figure class="tile video-tile" data-original-position="13" data-workflow="cgi">
+                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.jpg" aria-label="20260902 MLV PASAPORTE MADRID FINAL 03">
+                  <source src="proyectos/multimedia/optimizados/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.mp4" type="video/mp4">
+                  <a href="proyectos/multimedia/optimizados/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.mp4">Watch video for Malva</a>
+                </video>
+                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva<span class="workflow-tag">CGI / 3D / VFX workflow</span></figcaption>
+              </figure>
+              </div>
+            </section>
+          </section>
+          <section class="project-panel" id="panel-interactive" data-note="Live Interactive Experiences · UI/UX &amp; Digital Experiences." role="tabpanel" aria-labelledby="tab-interactive" tabindex="0" hidden>
+            <div class="panel-heading">
+              <h2>Interactive Experiences</h2>
+              <p>Interfaces, spaces, and participation.</p>
+            </div>
+            <div class="case-filters" role="group" aria-label="Interactive experience categories" data-filter-group="interactive">
+              <button type="button" class="case-filter" data-filter="uiux" aria-pressed="true">UI/UX &amp; Digital Experiences</button>
+              <button type="button" class="case-filter" data-filter="live" aria-pressed="false">Live Interactive Experiences</button>
+            </div>
+            <section data-filter-content="interactive" data-category="uiux" aria-labelledby="uiux-title">
+              <div class="section-intro"><h3 id="uiux-title">UI/UX &amp; Digital Experiences</h3><p>Design systems and digital resources for clients.</p></div>
+            <div class="uiux-cases">
+              <article class="uiux-case design-system-case" aria-labelledby="space-danta-system-title">
+                <p class="uiux-case-type">Design system · Space Danta</p>
+                <h3 id="space-danta-system-title">Space Danta Design System</h3>
+                <p class="design-system-description">Explore typography, color, surfaces, visual principles, and light and dark applications.</p>
+                <div class="design-system-window">
+                  <div class="design-system-window-bar"><span class="window-indicator" aria-hidden="true"></span><span>Space Danta / Design System</span></div>
+                  <iframe id="space-danta-system-preview" src="proyectos/uiux/space_danta/design-system.html" title="Space Danta Design System — scroll through typography, color, and visual properties" loading="lazy" sandbox="allow-same-origin" aria-describedby="design-system-scroll-hint"></iframe>
+                </div>
+                <div class="design-system-controls">
+                  <p id="design-system-scroll-hint">Scroll inside the window to explore.</p>
+                  <button type="button" id="design-system-tour" aria-pressed="false" aria-controls="space-danta-system-preview" hidden>Play scroll tour</button>
+                  <a href="proyectos/uiux/space_danta/design-system.html" target="_blank" rel="noopener noreferrer">Open full view</a>
+                </div>
+              </article>
+              <article class="uiux-case multimedia-bible-case" aria-labelledby="multimedia-bible-title">
+                <p class="uiux-case-type">Client Asset Library · Space Danta for Malva</p>
+                <h3 id="multimedia-bible-title">Malva’s Multimedia Bible</h3>
+                <p class="uiux-case-audience">Developed during my time at Space Danta, this project gives each client a dedicated library of the assets used in their multimedia productions, so their in-house design teams can reuse them independently to create new brand content.</p>
+                <p class="uiux-case-purpose">Designed to support ongoing brand content creation and strengthen long-term client relationships. Malva’s Multimedia Bible showcases this approach.</p>
+                <div class="multimedia-bible-preview">
+                  <video data-autoplay-preview data-playback-rate="1.25" autoplay muted loop playsinline controls preload="metadata" poster="proyectos/uiux/malva/multimedia-bible-poster.jpg" aria-label="Malva’s Multimedia Bible — walkthrough of the client library">
+                    <source src="proyectos/uiux/malva/multimedia-bible.mp4" type="video/mp4">
+                    <a href="proyectos/uiux/malva/multimedia-bible.mp4">Watch Malva’s Multimedia Bible walkthrough</a>
+                  </video>
+                </div>
+              </article>
+            </div>
+            </section>
+            <section class="live-experiences" data-filter-content="interactive" data-category="live" aria-labelledby="live-experiences-title" hidden>
+              <div class="section-intro"><h3 id="live-experiences-title">Live Interactive Experiences</h3><p>Selected moments from interactive projects, shared on my Instagram.</p></div>
+              <div class="instagram-gallery">
+                <figure class="instagram-project">
+                  <div class="instagram-window">
+                    <iframe src="https://www.instagram.com/reel/Dcl8f9ERNSk/embed/" title="Interactive experience — Instagram reel Dcl8f9ERNSk" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                  </div>
+                  <figcaption><a href="https://www.instagram.com/reel/Dcl8f9ERNSk/" target="_blank" rel="noopener noreferrer">View reel on Instagram</a></figcaption>
+                </figure>
+                <figure class="instagram-project">
+                  <div class="instagram-window">
+                    <iframe src="https://www.instagram.com/reel/DaycsXAxI1u/embed/" title="Interactive experience — Instagram reel DaycsXAxI1u" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                  </div>
+                  <figcaption><a href="https://www.instagram.com/reel/DaycsXAxI1u/" target="_blank" rel="noopener noreferrer">View reel on Instagram</a></figcaption>
+                </figure>
+                <figure class="instagram-project">
+                  <div class="instagram-window">
+                    <iframe src="https://www.instagram.com/reel/DYA5kcrqFhG/embed/" title="Interactive experience — Instagram reel DYA5kcrqFhG" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+                  </div>
+                  <figcaption><a href="https://www.instagram.com/reel/DYA5kcrqFhG/" target="_blank" rel="noopener noreferrer">View reel on Instagram</a></figcaption>
+                </figure>
+              </div>
+            </section>
+          </section>
+        </div>
+        <p class="prototype-note" id="project-note">Selected results · Explore the video collection and creative workflows.</p>
+      </section>
+
+      <section class="additional-work" aria-label="Additional visual work">
+        <details>
+          <summary>More Visual Work <span>Social media &amp; graphic design</span></summary>
+          <section class="additional-projects" id="social-projects" aria-labelledby="social-title">
+            <div class="panel-heading">
+              <h2 id="social-title">Social Media &amp; Visual Design</h2>
               <p>Visual content and stories for brands.</p>
             </div>
             <div class="social-projects">
@@ -76,153 +449,7 @@
               <p class="graphic-hint">Swipe or scroll horizontally to explore. Tap a piece to enlarge it.</p>
             </section>
           </section>
-          <section class="project-panel" id="panel-multimedia" data-note="17 video projects · Scroll to explore." role="tabpanel" aria-labelledby="tab-multimedia" tabindex="0" hidden>
-            <div class="panel-heading">
-              <h2>Multimedia design</h2>
-              <p>Video, CGI, and multimedia projects.</p>
-            </div>
-            <div class="mosaic mosaic-multimedia" id="multimedia-reels" tabindex="0" role="region" aria-label="Multimedia video gallery">
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.jpg" aria-label="20260103 MLV CARNAV BQLLA CARROZA FINAL 02">
-                  <source src="proyectos/multimedia/optimizados/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260103%20MLV%20CARNAV%20BQLLA%20CARROZA_FINAL_02.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260201%20MLV%20HEART%20LOCKS_FINAL_01.jpg" aria-label="20260201 MLV HEART LOCKS FINAL 01">
-                  <source src="proyectos/multimedia/optimizados/20260201%20MLV%20HEART%20LOCKS_FINAL_01.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260201%20MLV%20HEART%20LOCKS_FINAL_01.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.jpg" aria-label="20260301 CL JUNK JOURNAL 01 FINAL 03">
-                  <source src="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260301%20CL%20JUNK%20JOURNAL%2001%20FINAL%2003.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20FACES%20CHILE%20FOOH_FINAL_01.jpg" aria-label="20260301 FACES CHILE FOOH FINAL 01">
-                  <source src="proyectos/multimedia/optimizados/20260301%20FACES%20CHILE%20FOOH_FINAL_01.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260301%20FACES%20CHILE%20FOOH_FINAL_01.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Faces</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260301%20MLV%20THG_FINAL_04.jpg" aria-label="20260301 MLV THG FINAL 04">
-                  <source src="proyectos/multimedia/optimizados/20260301%20MLV%20THG_FINAL_04.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260301%20MLV%20THG_FINAL_04.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260303%20CL%20WT%20INF%2003_FINAL_06.jpg" aria-label="20260303 CL WT INF 03 FINAL 06">
-                  <source src="proyectos/multimedia/optimizados/20260303%20CL%20WT%20INF%2003_FINAL_06.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260303%20CL%20WT%20INF%2003_FINAL_06.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.jpg" aria-label="20260401 CL WT MAROCCO 01-INF FINAL 02">
-                  <source src="proyectos/multimedia/optimizados/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260401%20CL%20WT%20MAROCCO%2001-INF_FINAL_02.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260501%20CL%20GLOBOS_FINAL_01.jpg" aria-label="20260501 CL GLOBOS FINAL 01">
-                  <source src="proyectos/multimedia/optimizados/20260501%20CL%20GLOBOS_FINAL_01.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260501%20CL%20GLOBOS_FINAL_01.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Casa Latina</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.jpg" aria-label="20260502 LT CASA SPOTIFY FINAL 01">
-                  <source src="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260502%20LT%20CASA%20SPOTIFY_FINAL_01.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for LaTobonShow</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260701%20FACES%20COLOMBIAMODA_FINAL_05.jpg" aria-label="20260701 FACES COLOMBIAMODA FINAL 05">
-                  <source src="proyectos/multimedia/optimizados/20260701%20FACES%20COLOMBIAMODA_FINAL_05.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260701%20FACES%20COLOMBIAMODA_FINAL_05.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Faces</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.jpg" aria-label="20260701 SPTL ADIDAS HYPER FINAL 01">
-                  <source src="proyectos/multimedia/optimizados/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260701%20SPTL%20ADIDAS%20HYPER_FINAL_01.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Sportline</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.jpg" aria-label="20260901 MLV SALOMON X MM6 FOOH FINAL 02">
-                  <source src="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260901%20MLV%20SALOMON%20X%20MM6%20FOOH_FINAL_02.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.jpg" aria-label="20260902 MLV PASAPORTE MADRID FINAL 03">
-                  <source src="proyectos/multimedia/optimizados/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/20260902%20MLV%20PASAPORTE%20MADRID_FINAL_03.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/BBNAV_FINAL_1080x1920_SINBANNER_20261109.jpg" aria-label="BBNAV FINAL 1080x1920 SINBANNER 20261109">
-                  <source src="proyectos/multimedia/optimizados/BBNAV_FINAL_1080x1920_SINBANNER_20261109.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/BBNAV_FINAL_1080x1920_SINBANNER_20261109.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_02%20%282%29.jpg" aria-label="FINAL 02 (2)">
-                  <source src="proyectos/multimedia/optimizados/FINAL_02%20%282%29.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/FINAL_02%20%282%29.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_03%20%282%29.jpg" aria-label="FINAL 03 (2)">
-                  <source src="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/FINAL_03%20%282%29.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Blush bar</figcaption>
-              </figure>
-              <figure class="tile video-tile">
-                <video controls playsinline loop preload="none" poster="proyectos/multimedia/portadas/FINAL_09.jpg" aria-label="FINAL 09">
-                  <source src="proyectos/multimedia/optimizados/FINAL_09.mp4" type="video/mp4">
-                  <a href="proyectos/multimedia/optimizados/FINAL_09.mp4">Open video</a>
-                </video>
-                <figcaption class="video-credit"><a class="studio-link" href="https://spacedanta.com/" target="_blank" rel="noopener noreferrer">Space danta</a> for Malva</figcaption>
-              </figure>
-            </div>
-            <div class="reel-navigation" aria-label="Video navigation">
-              <button type="button" id="reel-previous" aria-label="Previous video" aria-controls="multimedia-reels"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 13 6-6 6 6M12 7v11"/></svg></button>
-              <span class="reel-position" id="reel-position" role="status" aria-live="polite">1 / 17</span>
-              <button type="button" id="reel-next" aria-label="Next video" aria-controls="multimedia-reels"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 11 6 6 6-6M12 17V6"/></svg></button>
-              <button type="button" id="reel-playback" aria-label="Play video" aria-controls="multimedia-reels"><svg class="icon" data-icon="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 11 7-11 7Z"/></svg><svg class="icon" data-icon="pause" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>
-              <button type="button" id="reel-sound" aria-label="Turn sound on" aria-pressed="false" aria-controls="multimedia-reels"><svg class="icon" data-icon="muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4ZM16 9l5 6M21 9l-5 6"/></svg><svg class="icon" data-icon="sound" hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4ZM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg></button>
-            </div>
-            <p class="reel-instruction" id="reel-instruction">Swipe up for the next video · Tap video to pause</p>
-          </section>
-          <section class="project-panel" id="panel-3d" role="tabpanel" aria-labelledby="tab-3d" tabindex="0" hidden>
-            <div class="panel-heading">
-              <h2>3D design</h2>
-              <p>Modeling, composition, and CGI.</p>
-            </div>
-            <div class="mosaic mosaic-3d" aria-hidden="true">
-              <div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div>
-            </div>
-          </section>
-          <p class="glass-hint" aria-hidden="true"><span class="pointer-hint">Hover to explore</span><span class="touch-hint">Tap a category to explore</span></p>
-        </div>
-        <p class="prototype-note" id="project-note">Space Danta &amp; MiKefir · Brand projects and graphic pieces.</p>
+        </details>
       </section>
 
       <footer class="contact">
