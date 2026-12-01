@@ -457,13 +457,12 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 /* Instagram reels remain linked to their original publications. */
 .instagram-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .instagram-project { min-width: 0; width: 100%; max-width: 540px; margin: 0; justify-self: center; }
-.instagram-window { overflow: hidden; width: 100%; border: 1px solid #ffffff40; border-radius: 10px; background: #fff; color-scheme: light; }
-.instagram-window iframe { display: block; width: 100%; height: 720px; border: 0; }
+.instagram-window { position: relative; overflow: hidden; width: 100%; aspect-ratio: 9 / 16; padding-top: 60px; box-sizing: content-box; border: 1px solid #ffffff40; border-radius: 10px; background: #fff; color-scheme: light; }
+.instagram-window iframe { position: absolute; top: 0; left: 0; display: block; width: 100%; height: calc(100% + 240px); border: 0; }
 .instagram-project figcaption { padding-top: 12px; font-size: 18px; line-height: 1.3; }
 .instagram-project figcaption a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 720px) {
   .instagram-gallery { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .instagram-window iframe { height: 660px; }
 }
 
 .multimedia-bible-case .uiux-case-audience, .uiux-case-purpose { max-width: 800px; font-size: 21px; line-height: 1.4; }
